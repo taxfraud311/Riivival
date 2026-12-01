@@ -1,0 +1,175 @@
+# Riivival
+
+Riivival turns an Anbernic H700 handheld into a companion for your original Wii:
+
+- **Wireless controller.** The handheld becomes a Wii Remote (upright or sideways), a Wii Remote with Nunchuk, a Wii Remote with Classic Controller, or a GameCube controller through a BlueRetro adapter. The right stick moves the pointer.
+- **Your games on the Wii Menu.** Pick a game on the handheld and it appears on the Wii Menu as its own channel.
+- **Save sync.** Play on the handheld, carry on on the Wii, and back again. Older saves are backed up.
+- **Riivival Manager.** Add games, pictures, BIOS files and menu music from your computer, and manage saves on both devices.
+
+Riivival is free and is based on [ROCKNIX](https://github.com/ROCKNIX/distribution). No Nintendo files come with it. You bring your own games, and your own BIOS files where a system needs one.
+
+---
+
+## What you need
+
+| | |
+|---|---|
+| **A handheld** | An Anbernic H700 model with Wi-Fi and Bluetooth, such as the RG CubeXX, RG 34XX, RG 34XXSP, RG 35XX Plus / H / SP / Pro or RG 40XX H / V. Models without Wi-Fi, like the RG 35XX (2024) and RG 28XX, won't work. |
+| **A microSD card** | 8 GB or bigger. Everything on it is erased. |
+| **A Wii** | With the **Homebrew Channel** and **d2x cIOS** in slot 249 (the usual Wii homebrew setup), an **SD card**, and Wi-Fi set up in Wii Settings |
+| **One Wi-Fi network** | The Wii, the handheld and your computer all on the same network |
+| **A computer** | To write the card. It's optional after that (for Riivival Manager). |
+
+> New to Wii homebrew? A guide such as [wii.hacks.guide](https://wii.hacks.guide/) walks you through the Homebrew Channel and d2x cIOS. Riivival doesn't change your Wii's system files. It installs its own channels the same way other homebrew does.
+
+---
+
+## Step 1: Download
+
+Open the [latest release](../../releases/latest) and download:
+
+| File | What it's for |
+|---|---|
+| `Riivival-…-H700-DDR3.img.gz` | The card image for **RG CubeXX** and other DDR3 handhelds |
+| `Riivival-…-H700-DDR4.img.gz` | The card image for **RG 34XX** and other DDR4 handhelds |
+| `riivival-manager-…` | Riivival Manager for your computer (optional, see Step 6) |
+
+**Not sure which image?** Only the RG CubeXX (DDR3) and RG 34XX (DDR4) have been checked so far. For any other model, start with DDR4. If the screen stays black, write the DDR3 image instead. Trying the wrong one does no harm.
+
+**Already running ROCKNIX and want to keep it?** Use `Riivival-…-rocknix-h700.zip` instead of an image (see [Installing on ROCKNIX](#installing-on-rocknix-you-already-have) below).
+
+---
+
+## Step 2: Write the card
+
+1. Install [balenaEtcher](https://etcher.balena.io/) or [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (choose "Use custom").
+2. Choose the `.img.gz` file you downloaded. You don't need to unzip it.
+3. Choose your microSD card and write it.
+
+## Step 3: Tell the card which handheld it's for
+
+This is the one step people miss. Skip it and the handheld won't start.
+
+1. Take the card out and put it back in your computer. A drive appears; on some computers it's called **ROCKNIX**.
+2. Open the folder **`device_trees`** and find your handheld's file. **`RIIVIVAL.TXT`**, at the top of the card, lists every model and its file. Examples:
+   - RG CubeXX → `sun50i-h700-anbernic-rgcubexx.dtb`
+   - RG 34XX → `sun50i-h700-anbernic-rg34xx.dtb`
+3. **Copy** that file to the top of the card, next to `RIIVIVAL.TXT`.
+4. Rename the copy to exactly **`dtb.img`**.
+5. Eject the card and put it in the handheld.
+
+> Some models come in two versions ("rev6 panel" or "v2 panel"). If the picture looks scrambled, hold the power button for 10 seconds to turn it off, then copy the other file to `dtb.img`.
+
+## Step 4: First start on the handheld
+
+1. Turn the handheld on. **The first start takes a few minutes** while the card sets itself up. Leave it alone until the Riivival home screen appears.
+2. Open **Riivival Settings → Wi-Fi** and join your network.
+3. Put your games on the card's games folder (`roms/<system>`, for example `roms/snes`). Or use Riivival Manager from your computer (Step 6).
+
+## Step 5: Connect your Wii
+
+### First time: put the Riivival Connection Channel on your Wii
+
+1. On the Wii, open the **Homebrew Channel** and leave it on screen.
+2. On the handheld, open **Riivival Connection** and press **X** (Pair). Then press **Y** ("Not on your Wii yet?").
+3. Press **A**. The handheld finds your Wii and sends it the **Riivival Connection Channel**, which opens on the TV.
+4. On the TV, choose **Pair a Handheld**. A 6-digit code appears.
+5. On the handheld, enter the code (Up/Down changes a digit, Left/Right moves) and press **A**.
+6. The handheld then offers **"Put it on the Wii Menu"**. Say yes. From then on you open Riivival from the Wii Menu, and the Homebrew Channel isn't needed.
+
+The Wii keeps its pairings on its SD card, so leave the SD card in.
+
+### Every time after that
+
+Open the **Riivival Connection Channel** on the Wii and **Riivival Connection** on the handheld. Both show when they're connected.
+
+- **Send games to the Wii.** Pick a game and it becomes a channel on the Wii Menu.
+- **Compare saves with the Wii.** See which side is newer and bring both up to date.
+- **More than one handheld?** Pair each one the same way. To remove one, go to **Pair a Handheld → Remove a Handheld** on the Wii.
+
+## Step 6 (optional): Riivival Manager on your computer
+
+Riivival Manager is a small program that finds your handheld on the network and opens its management page in your web browser.
+
+1. Download the file for your computer from the release:
+
+   | Computer | File |
+   |---|---|
+   | Mac with Apple silicon (M1 and later) | `riivival-manager-macos-arm64` |
+   | Mac with Intel | `riivival-manager-macos-x86_64` |
+   | Windows | `riivival-manager-windows.exe` |
+   | Linux PC | `riivival-manager-linux-x86_64` |
+   | Linux on ARM (Raspberry Pi and similar) | `riivival-manager-linux-arm64` |
+
+2. Make sure the handheld is on, showing Riivival, and connected to Wi-Fi. Then run the Manager.
+   - **Mac:** the first time, right-click the file, choose **Open**, then **Open** again. If macOS still refuses, open Terminal and run `xattr -d com.apple.quarantine ` followed by the file's path, then `chmod +x` on it.
+   - **Windows:** if SmartScreen warns you, click **More info → Run anyway**.
+   - **Linux:** `chmod +x riivival-manager-linux-*` and run it.
+3. Your browser opens the Manager and the handheld shows a **6-digit code**. Type it in the browser. This is a one-time step for each browser.
+
+> You can also skip the program entirely. Open `http://<your handheld's address>:28430` in any browser. The address is under **Riivival Settings → Wi-Fi**.
+
+With the Manager you can:
+- add or delete games (all systems, or filter by one); a ✓ shows games already on the Wii;
+- set your own title picture for any game;
+- back up, download and upload saves;
+- add BIOS files and menu music;
+- send games and BIOS files to the Wii;
+- install updates.
+
+---
+
+## Using the handheld as a Wii controller
+
+1. On the handheld, open **Wireless Controller** and choose a mode:
+   - **Wii Remote** (press X to hold it sideways),
+   - **Wii Remote + Nunchuk**,
+   - **Wii Remote + Classic Controller**,
+   - **GameCube (BlueRetro)**.
+2. **First time with a Wii:** choose **Sync with Wii**, then press the red **SYNC** button on the Wii (behind the SD card flap on the front) when the handheld asks. After that the handheld reconnects by itself.
+3. **GameCube mode** needs a [BlueRetro](https://github.com/darthcloud/BlueRetro) adapter in a GameCube port. Put the adapter in pairing mode when the handheld asks.
+4. The right stick moves the Wii pointer. Change its speed, and the button layout, under **Wireless Controller → Settings**.
+5. **To stop, hold SELECT + START for 2 seconds.**
+
+---
+
+## BIOS files
+
+Riivival comes without any BIOS files. Most systems don't need one. Where a system can use one, add your own copy through **Riivival Manager → BIOS**. For example, Game Boy Advance games run without `gba_bios.bin`.
+
+## Installing on ROCKNIX you already have
+
+1. Unzip `Riivival-…-rocknix-h700.zip` onto the handheld's games card (the **ROMS** share or `/storage/roms`), so that it holds `riivival-install/` and `ports/Install Riivival.sh`.
+2. In EmulationStation, open **Ports → Install Riivival**. Riivival becomes the frontend. Your games and saves stay where they are.
+3. To go back: **Riivival Settings → Return to EmulationStation**.
+
+Running the installer from a newer zip updates Riivival.
+
+---
+
+## Troubleshooting
+
+| Problem | Try this |
+|---|---|
+| Black screen after writing the card | Did you copy your model's file to `dtb.img` (Step 3)? If you did, try the other image (DDR3 ↔ DDR4). |
+| Scrambled picture | Your model has two panel versions. Copy the other file to `dtb.img`. |
+| The handheld can't find the Wii | Both on the same Wi-Fi? Homebrew Channel (first time) or Riivival Connection Channel open on the TV? |
+| "Your Wii removed this handheld" | Pair again: Riivival Connection → X. |
+| The Wii Remote doesn't connect | Press the red SYNC button on the Wii while the handheld shows "Press the red SYNC button". |
+| The Manager finds no handheld | Riivival must be on screen and on the same network as your computer. Or type the address yourself: `riivival-manager 192.168.x.x`. |
+
+---
+
+## Credits and licences
+
+Riivival runs on **[ROCKNIX](https://github.com/ROCKNIX/distribution)**, a fork of JELOS. Many thanks to both teams, and to everyone whose open-source work they include. **ROCKNIX doesn't endorse Riivival.**
+
+The images are ROCKNIX's H700 image with these changes:
+- EmulationStation removed;
+- Riivival added as the frontend;
+- the boot logo and boot text replaced.
+
+They're shared under ROCKNIX's licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): free, and never for sale. More details are in [NOTICE.md](NOTICE.md).
+
+Riivival isn't affiliated with or endorsed by Nintendo. "Wii" is a trademark of Nintendo.
