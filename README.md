@@ -33,7 +33,7 @@ Open the [latest release](../../releases/latest) and download:
 |---|---|
 | `Riivival-…-H700-DDR3.img.gz` | The card image for **RG CubeXX** and other DDR3 handhelds |
 | `Riivival-…-H700-DDR4.img.gz` | The card image for **RG 34XX** and other DDR4 handhelds |
-| `riivival-manager-…` | Riivival Manager for your computer (optional, see Step 6) |
+| `Riivival-Manager-macOS.zip` or `riivival-manager-…` | Riivival Manager for your computer (optional, see Step 6) |
 
 **Not sure which image?** Only the RG CubeXX (DDR3) and RG 34XX (DDR4) have been checked so far. For any other model, start with DDR4. If the screen stays black, write the DDR3 image instead. Trying the wrong one does no harm.
 
@@ -96,17 +96,16 @@ Riivival Manager is a small program that finds your handheld on the network and 
 
    | Computer | File |
    |---|---|
-   | Mac with Apple silicon (M1 and later) | `riivival-manager-macos-arm64` |
-   | Mac with Intel | `riivival-manager-macos-x86_64` |
+   | Mac (Apple silicon or Intel) | `Riivival-Manager-macOS.zip` |
    | Windows | `riivival-manager-windows.exe` |
    | Linux PC | `riivival-manager-linux-x86_64` |
    | Linux on ARM (Raspberry Pi and similar) | `riivival-manager-linux-arm64` |
 
 2. Make sure the handheld is on, showing Riivival, and connected to Wi-Fi. Then run the Manager.
-   - **Mac:** the first time, right-click the file, choose **Open**, then **Open** again. If macOS still refuses, open Terminal and run `xattr -d com.apple.quarantine ` followed by the file's path, then `chmod +x` on it.
+   - **Mac:** double-click `Riivival-Manager-macOS.zip` to unzip it, and move **Riivival Manager** to your Applications folder. The first time you open it, macOS says it can't check the app for malware (Riivival isn't registered with Apple). Click **Done**, then open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Riivival Manager". After that it opens normally.
    - **Windows:** if SmartScreen warns you, click **More info → Run anyway**.
    - **Linux:** `chmod +x riivival-manager-linux-*` and run it.
-3. Your browser opens the Manager and the handheld shows a **6-digit code**. Type it in the browser. This is a one-time step for each browser.
+3. If it can't find the handheld, it asks for the handheld's address. Your browser opens the Manager and the handheld shows a **6-digit code**. Type it in the browser. This is a one-time step for each browser.
 
 > You can also skip the program entirely. Open `http://<your handheld's address>:28430` in any browser. The address is under **Riivival Settings → Wi-Fi**.
 
@@ -157,7 +156,8 @@ Running the installer from a newer zip updates Riivival.
 | The handheld can't find the Wii | Both on the same Wi-Fi? Homebrew Channel (first time) or Riivival Connection Channel open on the TV? |
 | "Your Wii removed this handheld" | Pair again: Riivival Connection → X. |
 | The Wii Remote doesn't connect | Press the red SYNC button on the Wii while the handheld shows "Press the red SYNC button". |
-| The Manager finds no handheld | Riivival must be on screen and on the same network as your computer. Or type the address yourself: `riivival-manager 192.168.x.x`. |
+| A Mac opens the Manager as a document | Download `Riivival-Manager-macOS.zip` (the app), not a bare `riivival-manager-macos-…` file from an older release. |
+| The Manager finds no handheld | Riivival must be on screen and on the same network as your computer. Or type the handheld's address when the Manager asks for it (on Windows and Linux: `riivival-manager 192.168.x.x`). |
 
 ---
 
