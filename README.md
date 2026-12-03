@@ -134,6 +134,28 @@ With the Manager you can:
 
 ---
 
+## Supported systems
+
+Put games in the card's `roms` folder, in the folder for their system (or add them with Riivival Manager). Riivival
+plays them on the handheld, and sends them to the Wii as channels.
+
+| System | Folder | File types | Core (handheld and Wii) |
+|---|---|---|---|
+| Super Nintendo | `roms/snes` | `.sfc` `.smc` | Snes9x 2010 |
+| NES / Famicom | `roms/nes` | `.nes` | FCEUmm |
+| Game Boy | `roms/gb` | `.gb` | Gambatte |
+| Game Boy Color | `roms/gbc` | `.gbc` | Gambatte |
+| Game Boy Advance | `roms/gba` | `.gba` | gpSP (with its built-in BIOS) |
+| Genesis / Mega Drive | `roms/megadrive` | `.md` `.gen` `.bin` `.smd` | Genesis Plus GX |
+| Master System | `roms/mastersystem` | `.sms` | Genesis Plus GX |
+| Game Gear | `roms/gamegear` | `.gg` | Genesis Plus GX |
+| TurboGrafx-16 / PC Engine | `roms/pcengine` | `.pce` | Beetle PCE Fast |
+| Nintendo 64 (experimental) | `roms/n64` | `.z64` `.n64` `.v64` | Handheld: ROCKNIX's own N64 emulator. Wii: Wii64, which you install yourself in `sd:/apps/wii64/` |
+
+**The same core on both sides.** The handheld and the Wii run the same version of each core, so a game behaves the
+same on both, and your battery saves and save states carry over between them. Nintendo 64 is the exception: no
+libretro N64 core runs on the Wii, so N64 saves don't sync, and it hasn't been tested yet.
+
 ## BIOS files
 
 Riivival comes without any BIOS files. Most systems don't need one. Where a system can use one, add your own copy through **Riivival Manager → BIOS**. For example, Game Boy Advance games run without `gba_bios.bin`.
