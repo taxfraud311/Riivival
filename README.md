@@ -157,6 +157,7 @@ Running the installer from a newer zip updates Riivival.
 | The handheld can't find the Wii | Both on the same Wi-Fi? Homebrew Channel (first time) or Riivival Connection Channel open on the TV? |
 | "Your Wii removed this handheld" | Pair again: Riivival Connection → X. |
 | The Wii Remote doesn't connect | Press the red SYNC button on the Wii while the handheld shows "Press the red SYNC button". |
+| No Riivival Manager icon in the Dock or Finder, or nothing happens when you open it | You have an older copy. Delete **Riivival Manager** from Applications and install it again from the latest `Riivival-Manager-macOS.zip`. |
 | A Mac opens the Manager as a document | Download `Riivival-Manager-macOS.zip` (the app), not a bare `riivival-manager-macos-…` file from an older release. |
 | The Manager finds no handheld | Riivival must be on screen and on the same network as your computer. Or type the handheld's address when the Manager asks for it (on Windows and Linux: `riivival-manager 192.168.x.x`). |
 
