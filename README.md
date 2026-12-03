@@ -101,11 +101,12 @@ Riivival Manager is a small program that finds your handheld on the network and 
    | Linux PC | `riivival-manager-linux-x86_64` |
    | Linux on ARM (Raspberry Pi and similar) | `riivival-manager-linux-arm64` |
 
-2. Make sure the handheld is on, showing Riivival, and connected to Wi-Fi. Then run the Manager.
+2. Make sure the handheld is on, showing Riivival, and connected to Wi-Fi. Then open the Manager.
    - **Mac:** double-click `Riivival-Manager-macOS.zip` to unzip it, and move **Riivival Manager** to your Applications folder. The first time you open it, macOS says it can't check the app for malware (Riivival isn't registered with Apple). Click **Done**, then open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Riivival Manager". After that it opens normally.
    - **Windows:** if SmartScreen warns you, click **More info → Run anyway**.
    - **Linux:** `chmod +x riivival-manager-linux-*` and run it.
-3. If it can't find the handheld, it asks for the handheld's address. Your browser opens the Manager and the handheld shows a **6-digit code**. Type it in the browser. This is a one-time step for each browser.
+3. The Manager looks for your handheld and opens its page in your web browser. On a Mac, a small Riivival Manager window shows what it found: click **Open in Browser** to open it again, or type the handheld's address and click **Connect** if it wasn't found. On Windows and Linux, a text window does the same.
+4. The first time, the handheld shows a **6-digit code**. Type it in the browser. You only do this once for each browser.
 
 > You can also skip the program entirely. Open `http://<your handheld's address>:28430` in any browser. The address is under **Riivival Settings → Wi-Fi**.
 
