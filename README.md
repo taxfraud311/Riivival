@@ -150,11 +150,9 @@ plays them on the handheld, and sends them to the Wii as channels.
 | Master System | `roms/mastersystem` | `.sms` | Genesis Plus GX |
 | Game Gear | `roms/gamegear` | `.gg` | Genesis Plus GX |
 | TurboGrafx-16 / PC Engine | `roms/pcengine` | `.pce` | Beetle PCE Fast |
-| Nintendo 64 (experimental) | `roms/n64` | `.z64` `.n64` `.v64` | Handheld: ROCKNIX's own N64 emulator. Wii: Wii64, which you install yourself in `sd:/apps/wii64/` |
 
 **The same core on both sides.** The handheld and the Wii run the same version of each core, so a game behaves the
-same on both, and your battery saves and save states carry over between them. Nintendo 64 is the exception: no
-libretro N64 core runs on the Wii, so N64 saves don't sync, and it hasn't been tested yet.
+same on both, and your battery saves and save states carry over between them.
 
 ## BIOS files
 
